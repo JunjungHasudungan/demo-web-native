@@ -4,11 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../public/css/style.css">
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <title>Document</title>
 </head>
 <body>
-    <nav class="navbar" x-data="{ showMenu: false }">
+    <nav class="navbar" id="app">
         <div class="container">
             <a href="#" class="logo">
                 <img src="https://flowbite.com/docs/images/logo.svg" alt="Logo">
@@ -25,5 +24,18 @@
             </ul>
         </div>
     </nav>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        const { createApp, ref } = Vue
+
+        createApp({
+        setup() {
+            const showMenu = ref(false)
+            return {
+                showMenu,
+            }
+        }
+        }).mount('#app')
+    </script>
 </body>
 </html>
